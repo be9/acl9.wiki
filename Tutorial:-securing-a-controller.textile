@@ -141,4 +141,75 @@ h3. Q. How acl9 knows someone is admin?
 
 You'll get the @has_role?@ method in your @User@ class if you put @acts_as_authorization_object@ inside it and create appropriate tables (see the docs).
 
-h2. More to come...
+h2. Fourth step: product owners & managers
+
+So far so good. Still, any logged in user can edit products now, even if another user has created them.
+
+And your logged in customers... right! They can edit the desired product, lowering the price to some affordable value, say $0.01, and then buy it. Oh my!
+
+We'll fix this situation by using _object roles_.
+
+<pre>
+access_control do
+  allow all, :to => [:index, :show]
+  allow :admin
+  allow logged_in, :to => [:new, :create]
+  allow :owner, :manager, :of => :product, :to => [:edit, :update]
+end
+</pre>
+
+What have we got here? Everyone can go for _index_ and _show_ actions (_all_ means just that). Admin can do anything he wants to.
+Other logged in users can create new products. But *only* product owner and product manager are allowed to edit/update.
+
+What does it mean, :product? Is it a role? Nope. Basically it's a reference to @product, the instance variable in the controller.
+
+Does acl9 set <notextile>@product</notextile> variable automagically? Nope. You'll need a @before_filter@ for that.
+<pre>
+class ProductsController < ApplicationController
+  before_filter :load_product, :only => [:edit, :update, :destroy, :show]
+
+  access_control do
+    allow all, :to => [:index, :show]
+    allow :admin
+    allow logged_in, :to => [:new, :create]
+    allow :owner, :manager, :of => :product, :to => [:edit, :update]
+  end
+
+  # ...
+
+  private
+
+  def load_product
+    @product = Product.find(params[:id])
+  end
+end
+</pre>
+
+In this case @product variable will be initialized *before* the access control checks are executed, and that's exactly what we need!
+
+So, what's an object role? It's a role (_owner_ & _manager_ here), tied to a specific object, with specific class and id.
+
+h3. Q. How do I assign a role to some user?
+
+If you use acl9 builtin role subsystem, @has_role!@ method is the thing. Let's assign _owner_ role in @create@:
+<pre>
+class ProductsController < ApplicationController
+  # ....
+
+  def create
+    @product = Product.new(params[:product])
+
+    if @product.save
+      flash[:notice] = 'Product created.'
+      current_user.has_role!(:owner, @product)         # <--------- assign the role
+      redirect_to(@product)
+    else
+      render :new
+    end
+  end
+
+  # ....
+end
+</pre> 
+
+h2. ...More to come...
