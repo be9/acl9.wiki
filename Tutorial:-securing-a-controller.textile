@@ -158,10 +158,10 @@ access_control do
 end
 </pre>
 
-What have we got here? Everyone can go for _index_ and _show_ actions (_all_ means just that). Admin can do anything he wants to.
+What have we got here? Everyone can go for _index_ and _show_ actions (_allow all_ means just that). Admin can do anything he wants to.
 Other logged in users can create new products. But *only* product owner and product manager are allowed to edit/update.
 
-What does it mean, :product? Is it a role? Nope. Basically it's a reference to @product, the instance variable in the controller.
+What does it mean, @:product@? Is it a role? Nope. Basically it's a reference to @product, the instance variable in the controller.
 
 Does acl9 set <notextile>@product</notextile> variable automagically? Nope. You'll need a @before_filter@ for that.
 <pre>
@@ -192,7 +192,7 @@ So, what's an object role? It's a role (_owner_ & _manager_ here), tied to a spe
 h3. Q. How do I assign a role to some user?
 
 If you use acl9 builtin role subsystem, @has_role!@ method is the thing. Let's assign _owner_ role in @create@:
-<pre>
+<pre><notextile>
 class ProductsController < ApplicationController
   # ....
 
@@ -210,6 +210,6 @@ class ProductsController < ApplicationController
 
   # ....
 end
-</pre> 
+</notextile></pre> 
 
 h2. ...More to come...
