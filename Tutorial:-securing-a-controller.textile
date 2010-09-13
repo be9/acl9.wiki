@@ -141,7 +141,7 @@ h3. Q. How acl9 knows someone is admin?
 
 *Short answer:* @current_user && current_user.has_role?(:admin, nil)@.
 
-You'll get the @has_role?@ method in your @User@ class if you put @acts_as_authorization_object@ inside it and create appropriate tables (see the docs).
+You'll get the @has_role?@ method in your @User@ class if you put @acts_as_authorization_subject@ inside it and create appropriate tables (see the docs).
 
 h2. Fourth step: product owners & managers
 
