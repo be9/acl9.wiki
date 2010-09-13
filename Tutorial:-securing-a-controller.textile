@@ -39,7 +39,7 @@ h2. Install acl9
 Add a line to the @config/environment.rb@ file and install the gem.
 
 <pre>
-config.gem "be9-acl9", :source => "http://gems.github.com", :lib => "acl9"
+config.gem "acl9", :source => "http://gemcutter.org", :lib => "acl9"
 </pre>
 
 h2. First step: use acl9 with no restrictions
