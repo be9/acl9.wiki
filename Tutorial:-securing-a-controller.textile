@@ -219,4 +219,38 @@ current_user.has_no_role! :owner, @product
 
 A @product object might even have several owners this way! 
 
-h2. ...More to come...
+h2. Fifth step: tightening the creation
+
+So, any registered and logged in user can create his own products now. It's sorta Web 2.0-ish when your customer creates a product that he wants to buy from you, but let's explore how to implement a more traditional way to do things.
+
+We want to allow product creation only to selected users, how do we do that? One solution is to introduce _product_manager_ role:
+<pre>
+before_filter :load_product, :only => [:edit, :update, :destroy, :show]
+
+access_control do
+  allow all, :to => [:index, :show]
+  allow :admin
+  allow :product_manager, :to => [:new, :create, :destroy]
+  allow :owner, :manager, :of => :product, :to => [:edit, :update]
+end
+</pre>
+
+Destroy right also goes to _product_manager_. That'll be enough, but acl9 provides us with a nicer variation:
+<pre>
+before_filter :load_product, :only => [:edit, :update, :destroy, :show]
+
+access_control do
+  allow all, :to => [:index, :show]
+  allow :admin
+  allow :manager,         :of => Product,  :to => [:new, :create, :destroy]
+  allow :owner, :manager, :of => :product, :to => [:edit, :update]
+end
+</pre>
+
+The manager of the @Product@ class itself! Makes sense, because @new@ and @create@ actions operate on Product, not on its instances. Note that @Product@ manager isn't automatically a @@product@ manager (a class role doesn't always imply an object role).
+
+So, you can assign roles not only for objects, but also for classes:
+<pre>
+@good_user.has_role!(:manager, Product)
+@bad_user.has_no_role!(:manager, Product)
+</pre>
