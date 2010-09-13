@@ -1,4 +1,4 @@
-p(#big-red). Keep in mind that you'll need a gem/plugin to do the "add_foreign_key" calls below.
+p(#big-red) Keep in mind that you'll need a gem/plugin to do the "add_foreign_key" calls below.
 
 <pre>
 <code>
@@ -48,7 +48,7 @@ class CreateRolesUsers < ActiveRecord::Migration
     drop_foreign_key :roles_users, :roles
     remove_index :roles_users, :user_id
     remove_index :roles_users, :role_id
-    remove_index :roles_users, [:user_id, :role_id]
+    remove_index :roles_users, [:user_id, :role_id], :unique => true
     drop_table :roles_users
   end
 end
