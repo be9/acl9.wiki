@@ -86,7 +86,7 @@ Seems cool. Only logged in users can... but wait! Now nobody can't even _see_ yo
 
 The second rule to the rescue. In this case anonymous users can see, but not create, edit, or destroy products.
 
-h3. How acl9 knows the user is logged in or not?
+h3. Q. How acl9 knows the user is logged in or not?
 
 *Short answer*: @not controller.send(:current_user).nil?@. 
 
@@ -94,7 +94,7 @@ This means you should use some authentication solution ("authlogic":http://githu
 
 _Note_: if the method is named differently (@current_account@, or even @current_jedi_that_should_be@), acl9 can be configured to handle that (see the docs).
 
-h3. What happens when anonymous user goes to, say, /products/new?
+h3. Q. What happens when anonymous user goes to, say, /products/new?
 
 *Answer*: @Acl9::AccessDenied@ exception is raised.
 
@@ -135,7 +135,7 @@ Here you are:
 
 Now only the admin can do everything, other registered users are not allowed to @destroy@.
 
-h3. How acl9 knows someone is admin?
+h3. Q. How acl9 knows someone is admin?
 
 *Short answer:* @current_user && current_user.has_role?(:admin, nil)@.
 
