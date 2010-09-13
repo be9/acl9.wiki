@@ -39,7 +39,7 @@ h2. Install acl9
 Add a line to the @config/environment.rb@ file and install the gem.
 
 <pre>
-  config.gem "be9-acl9", :source => "http://gems.github.com", :lib => "acl9"
+config.gem "be9-acl9", :source => "http://gems.github.com", :lib => "acl9"
 </pre>
 
 h2. First step: use acl9 with no restrictions
@@ -48,17 +48,17 @@ When everyone is allowed to do everything, it's also access control. So we'll st
 
 All access rules in controllers are put into @access_control@ block. The all-permissive variant will be:
 <pre><notextile>
-  class ProductsController < ApplicationController
-    access_control do
-       allow all
-    end
-
-    def index
-      # ...
-    end
-
-    # ...other actions...
+class ProductsController < ApplicationController
+  access_control do
+     allow all
   end
+
+  def index
+    # ...
+  end
+
+  # ...other actions...
+end
 </notextile></pre>
 
 @allow all@ makes sense here, doesn't it?
@@ -72,18 +72,18 @@ So, you actually don't want your competitor to come and delete all your products
 How about this?
 
 <pre>
-  access_control do
-     allow logged_in
-  end
+access_control do
+   allow logged_in
+end
 </pre>
 
 Seems cool. Only logged in users can... but wait! Now nobody can't even _see_ your products (except you)! Something must be done:
 
 <pre>
-  access_control do   
-     allow logged_in
-     allow anonymous, :to => [:index, :show]
-  end
+access_control do   
+   allow logged_in
+   allow anonymous, :to => [:index, :show]
+end
 </pre>
 
 The second rule to the rescue. In this case anonymous users can see, but not create, edit, or destroy products.
@@ -103,21 +103,21 @@ h3. Q. What happens when anonymous user goes to, say, /products/new?
 You'll probably handle this in the @ApplicationController@, in the following manner:
 
 <pre>
-  class ApplicationController < ActionController::Base
-    rescue_from 'Acl9::AccessDenied', :with => :access_denied
+class ApplicationController < ActionController::Base
+  rescue_from 'Acl9::AccessDenied', :with => :access_denied
 
-    # ...other stuff...
-    private
+  # ...other stuff...
+  private
 
-    def access_denied
-      if current_user
-        render :template => 'home/access_denied'
-      else
-        flash[:notice] = 'Access denied. Try to log in first.'
-        redirect_to login_path
-      end
-    end    
-  end
+  def access_denied
+    if current_user
+      render :template => 'home/access_denied'
+    else
+      flash[:notice] = 'Access denied. Try to log in first.'
+      redirect_to login_path
+    end
+  end    
+end
 </pre>
 
 h2. Third step: here comes the admin
