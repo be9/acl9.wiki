@@ -221,7 +221,7 @@ current_user.has_no_role! :owner, @product
 
 A @product object might even have several owners this way! 
 
-When assigning a role on an object, acl9 will create an entry in the table roles (if it does not exist) for the given role name (owner), for the authorization_type (Product) and the authorization_id (@product.id). It will also insert a record in roles_users to link the id of @current_user to the role. 
+When assigning a role on an object, acl9 will create an entry in the table roles for the given role name (owner), for the authorization_type (Product) and the authorization_id (@product.id). It will also insert a record in roles_users to link the id of @current_user to the role. 
 
 h2. Fifth step: tightening the creation
 
