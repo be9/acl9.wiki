@@ -118,4 +118,27 @@ You'll probably handle this in the @ApplicationController@, in the following man
   end
 </pre>
 
+h2. Third step: here comes the admin
+
+Let's imagine your company has had a very successful period, the product count grows every day, but you're still the only user who can add, or edit products in any way. This task should now be delegated, right? But you're still afraid that some registered user will come and destroy (intentionally or occasionally) all products, ruining your work.
+
+That is, you want to let other registered users create and edit products, but reserve the destroy for yourself, _the admin_.
+
+Here you are:
+<pre>
+  access_control do   
+     allow :admin
+     allow logged_in, :except => :destroy
+     allow anonymous, :to => [:index, :show]
+  end
+</pre>
+
+Now only the admin can do everything, other registered users are not allowed to @destroy@.
+
+h3. How acl9 knows someone is admin?
+
+*Short answer:* @current_user && current_user.has_role?(:admin, nil)@.
+
+You'll get the @has_role?@ method in your @User@ class if you put @acts_as_authorization_object@ inside it and create appropriate tables (see the docs).
+
 h2. More to come...
