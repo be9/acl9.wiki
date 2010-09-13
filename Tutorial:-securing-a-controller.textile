@@ -212,4 +212,11 @@ class ProductsController < ApplicationController
 end
 </notextile></pre> 
 
+You may unassign a role as well:
+<pre>
+current_user.has_no_role! :owner, @product
+</pre>
+
+A @product object might even have several owners this way! 
+
 h2. ...More to come...
