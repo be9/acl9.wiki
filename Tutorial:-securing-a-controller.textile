@@ -38,14 +38,16 @@ h2. Install acl9
 
 Add a line to the @config/environment.rb@ file and install the gem.
 
+<pre>
   config.gem "be9-acl9", :source => "http://gems.github.com", :lib => "acl9"
+</pre>
 
 h2. First step: use acl9 with no restrictions
 
 When everyone is allowed to do everything, it's also access control. So we'll start from this.
 
 All access rules in controllers are put into @access_control@ block. The all-permissive variant will be:
-<pre>
+<pre><notextile>
   class ProductsController < ApplicationController
     access_control do
        allow all
@@ -57,7 +59,7 @@ All access rules in controllers are put into @access_control@ block. The all-per
 
     # ...other actions...
   end
-</pre>
+</notextile></pre>
 
 @allow all@ makes sense here, doesn't it?
 
