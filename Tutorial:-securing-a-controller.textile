@@ -1,0 +1,121 @@
+*Agenda*: we've got a standard REST controller (ProductsController) and want to discover how access restrictions can be applied to it (using acl9 of course!)
+
+Here's the controller (with omitted action bodies for brevity):
+
+<pre>
+class ProductsController < ApplicationController
+  def index
+    # ...
+  end
+
+  def show
+    # ...
+  end
+
+  def new
+    # ...
+  end
+
+  def edit
+    # ...
+  end
+
+  def create
+    # ...
+  end
+
+  def update
+    # ...
+  end
+
+  def destroy
+    # ...
+  end
+end
+</pre>
+
+h2. Install acl9
+
+Add a line to the @config/environment.rb@ file and install the gem.
+
+  config.gem "be9-acl9", :source => "http://gems.github.com", :lib => "acl9"
+
+h2. First step: use acl9 with no restrictions
+
+When everyone is allowed to do everything, it's also access control. So we'll start from this.
+
+All access rules in controllers are put into @access_control@ block. The all-permissive variant will be:
+<pre>
+  class ProductsController < ApplicationController
+    access_control do
+       allow all
+    end
+
+    def index
+      # ...
+    end
+
+    # ...other actions...
+  end
+</pre>
+
+@allow all@ makes sense here, doesn't it?
+
+This controller should work, if it doesn't, you might have some problems with acl9 installation.
+
+h2. Second step: allow only logged in users
+
+So, you actually don't want your competitor to come and delete all your products, replacing them with theirs! A simple scheme could work: you're the only registered user, you do the stuff, and others are just anonymous users with no rights.
+
+How about this?
+
+<pre>
+  access_control do
+     allow logged_in
+  end
+</pre>
+
+Seems cool. Only logged in users can... but wait! Now nobody can't even _see_ your products (except you)! Something must be done:
+
+<pre>
+  access_control do   
+     allow logged_in
+     allow anonymous, :to => [:index, :show]
+  end
+</pre>
+
+The second rule to the rescue. In this case anonymous users can see, but not create, edit, or destroy products.
+
+h3. How acl9 knows the user is logged in or not?
+
+*Short answer*: @not controller.send(:current_user).nil?@. 
+
+This means you should use some authentication solution ("authlogic":http://github.com/binarylogic/authlogic, "restful_authentication":http://github.com/technoweenie/restful-authentication, "clearance":http://github.com/thoughtbot/clearance, or roll out your own @current_user@ implementation).
+
+_Note_: if the method is named differently (@current_account@, or even @current_jedi_that_should_be@), acl9 can be configured to handle that (see the docs).
+
+h3. What happens when anonymous user goes to, say, /products/new?
+
+*Answer*: @Acl9::AccessDenied@ exception is raised.
+
+You'll probably handle this in the @ApplicationController@, in the following manner:
+
+<pre>
+  class ApplicationController < ActionController::Base
+    rescue_from 'Acl9::AccessDenied', :with => :access_denied
+
+    # ...other stuff...
+    private
+
+    def access_denied
+      if current_user
+        render :template => 'home/access_denied'
+      else
+        flash[:notice] = 'Access denied. Try to log in first.'
+        redirect_to login_path
+      end
+    end    
+  end
+</pre>
+
+h2. More to come...
