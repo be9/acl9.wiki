@@ -1,4 +1,4 @@
-p(#big-red) Keep in mind that you'll need a gem/plugin to do the "add_foreign_key" calls below.
+p(#big-red). Keep in mind that you'll need a gem/plugin to do the "add_foreign_key" calls below.
 
 <pre>
 <code>
