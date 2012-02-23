@@ -34,7 +34,8 @@ class CreateRolesUsers < ActiveRecord::Migration
     create_table :roles_users, :id => false, :force => true do |t|
       t.integer  :user_id
       t.integer  :role_id
-      t.timestamps
+      # do not create timestamps for habtm table
+      # t.timestamps
     end
     add_index :roles_users, :user_id
     add_index :roles_users, :role_id
