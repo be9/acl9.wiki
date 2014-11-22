@@ -1,7 +1,7 @@
 Acl9 is yet another solution for role-based authorization in Rails. It consists of two
  subsystems which can be used separately.
 
-[[Role Control Subsystem]] allows you to set and query user roles for various objects.
+[[Role Subsystem]] allows you to set and query user roles for various objects.
 
 [[Access Control Subsystem]] allows you to specify different role-based access rules
  inside controllers.
