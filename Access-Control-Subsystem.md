@@ -496,7 +496,7 @@ obtaining `show_settings?` method.
 
 An imaginary view:
 
-```ruby
+```erb
 <% if show_settings? %>
   <%= link_to 'Settings', settings_path %>
 <% end %>
@@ -506,7 +506,7 @@ An imaginary view:
 
 `show_to` is predefined helper for your views:
 
-```ruby
+```erb
 <% show_to :admin, :supervisor do %>
   <%= link_to 'destroy', destroy_path %>
 <% end %>
@@ -514,7 +514,7 @@ An imaginary view:
 
 or even
 
-```ruby
+```erb
 <% show_to :prince, :of => :persia do %>
   <%= link_to 'Princess', princess_path %>
 <% end %>
