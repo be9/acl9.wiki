@@ -1,5 +1,3 @@
-## Role Control Subsystem
-
 Role control subsystem has been lifted from
 Rails authorization plugin,
 but undergone some modifications.
