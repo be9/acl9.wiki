@@ -229,11 +229,12 @@ In the case of *default deny*:
 
 Same result as a table:
 
-|_. Rule matches |_. Default allow mode |_. Default deny mode |
-| None of the `allow` and `deny` rules matched. | Access is allowed. | Access is denied. |
-| Some of the `allow` rules matched, none of the `deny` rules matched. | Access is allowed. | Access is allowed. |
-| None of the `allow` rules matched, some of the `deny` rules matched. | Access is denied. | Access is denied. |
-| Some of the `allow` rules matched, some of the `deny` rules matched. | Access is allowed. | Access is denied. |
+| Rule matches                                                         | Default allow mode | Default deny mode  |
+|----------------------------------------------------------------------|:------------------:|:------------------:|
+| None of the `allow` and `deny` rules matched.                        | Allowed            | Denied             |
+| Some of the `allow` rules matched, none of the `deny` rules matched. | Allowed            | Allowed            |
+| None of the `allow` rules matched, some of the `deny` rules matched. | Denied             | Denied             |
+| Some of the `allow` rules matched, some of the `deny` rules matched. | Allowed            | Denied             |
 
 Apparently *default deny* mode is more strict, and that's because it's on by default.
 
