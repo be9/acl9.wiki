@@ -30,34 +30,40 @@ Note that you will almost never use the `Role` class directly.
 
 ### Subject model
 
-    class User < ActiveRecord::Base
-      acts_as_authorization_subject  :association_name => :roles
-    end
+```ruby
+class User < ActiveRecord::Base
+  acts_as_authorization_subject  :association_name => :roles
+end
+```
 
 You won't need any specific columns in the `users` table, but
 there should be a join table:
 
-    create_table "roles_users", :id => false, :force => true do |t|
-      t.references  :user
-      t.references  :role
-      t.timestamps
-    end
+```ruby
+create_table "roles_users", :id => false, :force => true do |t|
+  t.references  :user
+  t.references  :role
+  t.timestamps
+end
 
-    add_index :roles_users, :user_id
-    add_index :roles_users, :role_id
+add_index :roles_users, :user_id
+add_index :roles_users, :role_id
+```
 
 ### Object model
 
 Place `acts_as_authorization_object` call inside any model you want to act
 as such.
 
-    class Foo < ActiveRecord::Base
-      acts_as_authorization_object
-    end
+```ruby
+class Foo < ActiveRecord::Base
+  acts_as_authorization_object
+end
 
-    class Bar < ActiveRecord::Base
-      acts_as_authorization_object
-    end
+class Bar < ActiveRecord::Base
+  acts_as_authorization_object
+end
+```
 
 ### Interface
 
