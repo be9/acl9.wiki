@@ -1,4 +1,8 @@
-Role control subsystem has been lifted from Rails authorization plugin, but has undergone some modifications.
+## Role Control Subsystem
+
+Role control subsystem has been lifted from
+Rails authorization plugin,
+but undergone some modifications.
 
 It's based on two tables in the database. First, role table, which stores pairs [role_name, object]
 where object is a polymorphic model instance or a class. Second, join table, which joins users and roles.
@@ -71,39 +75,29 @@ end
 
 A call of `acts_as_authorization_subject` defines following methods on the model:
 
-`subject.has_role?(role, object = nil)`. Returns `true` of `false` (has or has not).
-
-`subject.has_role!(role, object = nil)`. Assigns a `role` for the `object` to the `subject`.
- Does nothing is subject already has such a role.
-
-`subject.has_no_role!(role, object = nil)`. Unassigns a role from the `subject`.
-
-`subject.has_roles_for?(object)`. Does the `subject` has any roles for `object`? (`true` of `false`)
-
-`subject.has_role_for?(object)`. Same as `has_roles_for?`.
-
-`subject.roles_for(object)`. Returns an array of `Role` instances, corresponding to `subject`'s roles on
- `object`. E.g. `subject.roles_for(object).map(&:name).sort` will give you role names in alphabetical order.
-
-`subject.has_no_roles_for!(object)`. Unassign any `subject`'s roles for a given `object`.
-
-`subject.has_no_roles!`. Unassign all roles from `subject`.
+```ruby
+subject.has_role?(role, object = nil)      # Returns `true` of `false` (has or has not)
+subject.has_role!(role, object = nil)      # Assigns a `role` for the `object` to the `subject`
+subject.has_no_role!(role, object = nil)   # Unassigns a role from the `subject`
+subject.has_roles_for?(object)             # Does the `subject` has any roles for `object`? (`true` of `false`)
+subject.has_role_for?(object)              # Same as `has_roles_for?`
+subject.roles_for(object)                  # Returns an array of `Role` instances, corresponding to `subject`'s roles on object
+subject.has_no_roles_for!(object)          # Unassign any `subject`'s roles for a given `object`
+subject.has_no_roles!                      # Unassign all roles from `subject`
+```
 
 #### Object model
 
 A call of `acts_as_authorization_object` defines following methods on the model:
 
-`object.accepts_role?(role_name, subject)`. An alias for `subject.has_role?(role_name, object)`.
-
-`object.accepts_role!(role_name, subject)`. An alias for `subject.has_role!(role_name, object)`.
-
-`object.accepts_no_role!(role_name, subject)`. An alias for `subject.has_no_role!(role_name, object)`.
-
-`object.accepts_roles_by?(subject)`. An alias for `subject.has_roles_for?(object)`.
-
-`object.accepts_role_by?(subject)`. Same as `accepts_roles_by?`.
-
-`object.accepts_roles_by(subject)`. An alias for `subject.roles_for(object)`.
+```ruby
+object.accepts_role?(role_name, subject)       # alias for `subject.has_role?(role_name, object)`
+object.accepts_role!(role_name, subject)       # alias for `subject.has_role!(role_name, object)`
+object.accepts_no_role!(role_name, subject)    # alias for `subject.has_no_role!(role_name, object)`
+object.accepts_roles_by?(subject)              # alias for `subject.has_roles_for?(object)`
+object.accepts_role_by?(subject)               # alias for `accepts_roles_by?`
+object.accepts_roles_by(subject)               # alias for `subject.roles_for(object)`
+```
 
 TODO - add the `accepted_roles` stuff in here.
 
@@ -114,102 +108,120 @@ arguments to `acts_as_...`.
 
 Say, you have `Account` and `AccountRole`:
 
-    class Account < ActiveRecord::Base
-      acts_as_authorization_subject :role_class_name => 'AccountRole'
-    end
+```ruby
+class Account < ActiveRecord::Base
+  acts_as_authorization_subject :role_class_name => 'AccountRole'
+end
 
-    class AccountRole < ActiveRecord::Base
-      acts_as_authorization_role :subject_class_name => 'Account'
-    end
+class AccountRole < ActiveRecord::Base
+  acts_as_authorization_role :subject_class_name => 'Account'
+end
 
-    class FooBar < ActiveRecord::Base
-      acts_as_authorization_object :role_class_name => 'AccountRole', :subject_class_name => 'Account'
-    end
+class FooBar < ActiveRecord::Base
+  acts_as_authorization_object :role_class_name => 'AccountRole', :subject_class_name => 'Account'
+end
+```
 
 Or... since Acl9 defaults can be changed in a special hash, you can put the following snippet:
 
-    Acl9::config.merge!({
-      :default_role_class_name => 'AccountRole',
-      :default_subject_class_name => 'Account',
-    })
+```ruby
+Acl9::config.merge!({
+  :default_role_class_name => 'AccountRole',
+  :default_subject_class_name => 'Account',
+})
+```
 
 ... into `config/initializers/acl9.rb` and get rid of that clunky arguments:
 
-    class Account < ActiveRecord::Base
-      acts_as_authorization_subject
-    end
+```ruby
+class Account < ActiveRecord::Base
+  acts_as_authorization_subject
+end
 
-    class AccountRole < ActiveRecord::Base
-      acts_as_authorization_role
-    end
+class AccountRole < ActiveRecord::Base
+  acts_as_authorization_role
+end
 
-    class FooBar < ActiveRecord::Base
-      acts_as_authorization_object
-    end
+class FooBar < ActiveRecord::Base
+  acts_as_authorization_object
+end
+```
 
 Note that you'll need to change your database structure appropriately:
 
-    create_table "account_roles", :force => true do |t|
-      t.string   :name,              :limit => 40
-      t.string   :authorizable_type, :limit => 40
-      t.integer  :authorizable_id
-      t.timestamps
-    end
+```ruby
+create_table "account_roles", :force => true do |t|
+  t.string   :name,              :limit => 40
+  t.string   :authorizable_type, :limit => 40
+  t.integer  :authorizable_id
+  t.timestamps
+end
 
-    create_table "account_roles_accounts", :id => false, :force => true do |t|
-      t.references  :account
-      t.references  :account_role
-      t.timestamps
-    end
+create_table "account_roles_accounts", :id => false, :force => true do |t|
+  t.references  :account
+  t.references  :account_role
+  t.timestamps
+end
+```
 
 ### Examples
 
-    user = User.create!
-    user.has_role? 'admin'              # => false
+```ruby
+user = User.create!
+user.has_role? 'admin'              # => false
 
-    user.has_role! :admin
+user.has_role! :admin
 
-    user.has_role? :admin               # => true
+user.has_role? :admin               # => true
+```
 
 `user` now has global role *admin*. Note that you can specify role name either
  as a string or as a symbol.
 
-    foo = Foo.create!
+ ```ruby
+foo = Foo.create!
 
-    user.has_role? 'admin', foo         # => false
+user.has_role? 'admin', foo         # => false
 
-    user.has_role! :manager, foo
+user.has_role! :manager, foo
 
-    user.has_role? :manager, foo        # => true
-    foo.accepts_role? :manager, user    # => true
+user.has_role? :manager, foo        # => true
+foo.accepts_role? :manager, user    # => true
 
-    user.has_roles_for? foo             # => true
+user.has_roles_for? foo             # => true
+```
 
 You can see here that global and object roles are distinguished from each other. User
 with global role *admin* isn't automatically admin of `foo`.
 
 However,
 
-    user.has_role? :manager             # => true
+```ruby
+user.has_role? :manager             # => true
+```
 
 That is, if you have an object role, it means that you have a global role with the same name too!
  In other words, you are *manager* if you manage at least one `foo` (or a `bar`...).
 
-    bar = Bar.create!
+ ```ruby
+bar = Bar.create!
 
-    user.has_role! :manager, bar
-    user.has_no_role! :manager, foo
+user.has_role! :manager, bar
+user.has_no_role! :manager, foo
 
-    user.has_role? :manager, foo        # => false
-    user.has_role? :manager             # => true
+user.has_role? :manager, foo        # => false
+user.has_role? :manager             # => true
+```
 
 Our `user` is no more manager of `foo`, but has become a manager of `bar`.
 
-    user.has_no_roles!
+```ruby
+user.has_no_roles!
 
-    user.has_role? :manager             # => false
-    user.has_role? :admin               # => false
-    user.roles                          # => []
+user.has_role? :manager             # => false
+user.has_role? :admin               # => false
+user.roles                          # => []
+```
 
 At this time `user` has no roles in the system.
 
@@ -225,16 +237,18 @@ there's no need to implement anything else except for own convenience.
 For example, if each your user can have only one global role, just add `role`
 column to your `User` class:
 
-    class User < ActiveRecord::Base
-      def has_role?(role_name, obj=nil)
-        self.role == role_name
-      end
+```ruby
+class User < ActiveRecord::Base
+  def has_role?(role_name, obj=nil)
+    self.role == role_name
+  end
 
-      def has_role!(role_name, obj=nil)
-        self.role = role_name
-        save!
-      end
-    end
+  def has_role!(role_name, obj=nil)
+    self.role = role_name
+    save!
+  end
+end
+```
 
 If you need to assign multiple roles to your users, you can use `serialize`
 with role array or a special solution like
