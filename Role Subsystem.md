@@ -45,7 +45,6 @@ there should be a join table:
 create_table "roles_users", :id => false, :force => true do |t|
   t.references  :user
   t.references  :role
-  t.timestamps
 end
 
 add_index :roles_users, :user_id
