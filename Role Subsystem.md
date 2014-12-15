@@ -22,7 +22,7 @@ create_table "roles", :force => true do |t|
   t.string   :name,              :limit => 40
   t.string   :authorizable_type, :limit => 40
   t.integer  :authorizable_id
-  t.timestamps
+  t.timestamps null: false
 end
 
 add_index :roles, [:authorizable_type, :authorizable_id]
