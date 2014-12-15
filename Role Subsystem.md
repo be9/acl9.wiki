@@ -151,13 +151,12 @@ create_table "account_roles", :force => true do |t|
   t.string   :name,              :limit => 40
   t.string   :authorizable_type, :limit => 40
   t.integer  :authorizable_id
-  t.timestamps
+  t.timestamps null: false
 end
 
 create_table "account_roles_accounts", :id => false, :force => true do |t|
   t.references  :account
   t.references  :account_role
-  t.timestamps
 end
 ```
 
