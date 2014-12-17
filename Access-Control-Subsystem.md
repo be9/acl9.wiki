@@ -317,7 +317,7 @@ end
 Subject method can also be changed globally. Place the following into `config/initializers/acl9.rb`:
 
 ```ruby
-Acl9::config[:default_subject_method] = :current_account
+Acl9.config[:default_subject_method] = :current_account
 ```
 
 TODO - add docs for protect_global_roles
