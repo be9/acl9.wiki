@@ -122,10 +122,10 @@ end
 Or... since Acl9 defaults can be changed in a special hash, you can put the following snippet:
 
 ```ruby
-Acl9::config.merge!({
+Acl9.config.merge!(
   :default_role_class_name => 'AccountRole',
   :default_subject_class_name => 'Account',
-})
+)
 ```
 
 ... into `config/initializers/acl9.rb` and get rid of that clunky arguments:
