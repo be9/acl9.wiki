@@ -98,6 +98,8 @@ object.accepts_roles_by(subject)               # alias for `subject.roles_for(ob
 
 TODO - add the `accepted_roles` stuff in here.
 
+TODO - also add the `object.users` and `object.users :manager` interface.
+
 ### Custom class names
 
 You may want to deviate from default `User` and `Role` class names. That can easily be done with
