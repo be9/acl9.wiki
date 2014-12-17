@@ -218,7 +218,7 @@ user.has_no_roles!
 
 user.has_role? :manager             # => false
 user.has_role? :admin               # => false
-user.roles                          # => []
+user.role_objects                   # => []
 ```
 
 At this time `user` has no roles in the system.
