@@ -79,7 +79,7 @@ access_control do
 end
 ```
 
-Seems cool. Only logged in users can... but wait! Now nobody can't even _see_ your products (except you)! Something must be done:
+Seems cool. Only logged in users can... but wait! Now nobody can even _see_ your products (except you)! Something must be done:
 
 ```ruby
 access_control do   
