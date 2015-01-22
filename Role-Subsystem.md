@@ -19,8 +19,8 @@ The structure of `roles` table is as follows:
 
 ```ruby
 create_table "roles", :force => true do |t|
-  t.string   :name,              :limit => 40
-  t.string   :authorizable_type, :limit => 40
+  t.string   :name
+  t.string   :authorizable_type
   t.integer  :authorizable_id
   t.timestamps null: false
 end
