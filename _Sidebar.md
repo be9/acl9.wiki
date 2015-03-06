@@ -1,4 +1,7 @@
  * [[Home]]
  * [[Role Subsystem]]
  * [[Access Control Subsystem]]
- * [[Old Controller Tutorial|Tutorial:-securing-a-controller]]
+ * Legacy Docs (some faults/errors may exist)
+   * [[Tutorial:-securing-a-controller]]
+   * [[Tutorial:-linking-object-and-subject-with-HMT]]
+   * [[Adding-Indexes-and-Foreign-Keys-to-Database-Migrations]]
