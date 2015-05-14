@@ -162,10 +162,12 @@ In the second rule anonymous user access is denied for all actions, except *inde
 
 You may not specify both `:only` and `:except`.
 
-Note that you can use actions block instead of `:only` (see *Actions block*
+**Note** that you can use actions block instead of `:only` (see *Actions block*
 below). You can also use `:only` and `:except` options in the
 `access_control` call which will serve as options of the `before_filter` and thus
 limit the scope of the whole ACL.
+
+**Note** `:only` was called `:to` prior to version 2.1, and `:to` still works. If you happy to provide both a `:to` and `:only` option then their values will be merged together and it will work fine.
 
 #### Rule conditions
 
