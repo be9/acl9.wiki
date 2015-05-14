@@ -148,10 +148,10 @@ No role checks are done in either case.
 #### Limiting action scope
 
 By default rules apply to all actions of the controller. There are two options that
- narrow the scope of the `deny` or `allow` rule: `:to` and `:except`.
+ narrow the scope of the `deny` or `allow` rule: `:only` and `:except`.
 
  ```ruby
-allow :owner, :of => :site, :to => [:delete, :destroy]
+allow :owner, :of => :site, :only => [:delete, :destroy]
 deny anonymous, :except => [:index, :show]
 ```
 
@@ -160,9 +160,9 @@ current action should be *delete* or *destroy*.
 
 In the second rule anonymous user access is denied for all actions, except *index* and *show*.
 
-You may not specify both `:to` and `:except`.
+You may not specify both `:only` and `:except`.
 
-Note that you can use actions block instead of `:to` (see *Actions block*
+Note that you can use actions block instead of `:only` (see *Actions block*
 below). You can also use `:only` and `:except` options in the
 `access_control` call which will serve as options of the `before_filter` and thus
 limit the scope of the whole ACL.
@@ -172,7 +172,7 @@ limit the scope of the whole ACL.
 You may create conditional rules using `:if` and `:unless` options.
 
 ```ruby
-allow :owner, :of => :site, :to => [:delete, :destroy], :if => :chance_to_delete
+allow :owner, :of => :site, :only => [:delete, :destroy], :if => :chance_to_delete
 ```
 
 Controller's `:chance_to_delete` method will be called here. The rule will match if the action
@@ -183,7 +183,7 @@ is 'delete' or 'destroy' AND if the method returned `true`.
 Both options can be specified in the same rule.
 
 ```ruby
-allow :visitor, :to => [:index, :show], :if => :right_phase_of_the_moon?, :unless => :suspicious?
+allow :visitor, :only => [:index, :show], :if => :right_phase_of_the_moon?, :unless => :suspicious?
 ```
 
 `right_phase_of_the_moon?` should return `true` AND `suspicious?` should return `false` for a poor visitor to see a page.
@@ -269,14 +269,14 @@ This is equivalent to:
 ```ruby
 allow :admin
 
-allow all, :to => [:index, :show]
-allow :managers, :of => Post, :to => [:new, :create]
-allow :owner, :of => :post, :to => [:edit, :update]
-allow :owner, :of => :post, :to => :destroy
+allow all, :only => [:index, :show]
+allow :managers, :of => Post, :only => [:new, :create]
+allow :owner, :of => :post, :only => [:edit, :update]
+allow :owner, :of => :post, :only => :destroy
 ```
 
 Note that only `allow` and `deny` calls are available inside `actions` block, and these may not have
-`:to`/`:except` options.
+`:only`/`:except` options.
 
 `action` is just a synonym for `actions`.
 
