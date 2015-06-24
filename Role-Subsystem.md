@@ -130,6 +130,8 @@ Acl9.configure do |c|
 end 
 ```
 
+...and then in your models you can drop the explicit settings:
+
 ```ruby
 class Account < ActiveRecord::Base
   acts_as_authorization_subject
