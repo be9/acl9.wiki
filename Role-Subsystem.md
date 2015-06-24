@@ -121,16 +121,14 @@ class FooBar < ActiveRecord::Base
 end
 ```
 
-Or... since Acl9 defaults can be changed in a special hash, you can put the following snippet:
+Or... you can put the following in your `config/initializers/acl9.rb` to affect all classes:
 
 ```ruby
-Acl9.config.merge!(
-  :default_role_class_name => 'AccountRole',
-  :default_subject_class_name => 'Account',
-)
+Acl9.configure do |c|
+  c.default_role_class_name = 'AccountRole'
+  c.default_subject_class_name = 'Account'
+end 
 ```
-
-... into `config/initializers/acl9.rb` and get rid of that clunky arguments:
 
 ```ruby
 class Account < ActiveRecord::Base
